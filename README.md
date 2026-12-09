@@ -2,7 +2,7 @@
 
 Study on how of the short-term rental activity (Airbnb) relates to long-term rental market dynamics in Milan between 2018 and 2024.
 
-**Project website:** [mturco3.github.io/Data-Visualization-2026](https://mturco3.github.io/Data-Visualization-2026/)
+**Project website:** [mturco3.github.io/Data-Visualization-2026](mturco3.github.io/milan-airbnb-rental-dynamics)
 **Interactive dashboard:** [Tableau Public — Milan Housing Dynamics](https://public.tableau.com/app/profile/michele.turco/viz/Milan_Housing_Dynamics/Dashboard1)
 
 ## Project Objective
