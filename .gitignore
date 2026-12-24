@@ -1,12 +1,14 @@
 Resources/
 Data_Viz/
-.vscode/
+.venv/
 venv/
-src/io/
+.vscode/
 .ipynb_checkpoints/
+__pycache__/
+.DS_Store
 
-# Data
-Data/
+# Data (never committed; download with Scripts/download_data.py)
+data/
 
 # LaTeX build artifacts (keep the PDF)
 report/*.aux
