@@ -1,0 +1,11 @@
+dataset,column,unique_values
+listings_clean,neighbourhood,87
+listings_clean,room_type,4
+listings_clean,host_tier,4
+listings_clean,nights_tier,5
+listings_clean,lic_category,3
+reviews_clean,listing_id,21674
+reviews_clean,year,17
+omi_clean,Descr_Tipologia,4
+omi_clean,Stato,2
+omi_clean,Zona,44

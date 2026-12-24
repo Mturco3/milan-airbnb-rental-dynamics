@@ -1,0 +1,4 @@
+dataset,rows,columns,duplicate_rows
+listings_clean,25338,23,0
+reviews_clean,1169959,5,0
+omi_clean,2423,13,0

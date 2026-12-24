@@ -1,0 +1,66 @@
+Milan Airbnb and Rental Dynamics - EDA report
+========================================================================
+
+Listings cleaned: 25,338 rows and 23 columns.
+Reviews cleaned: 1,169,959 rows and 5 columns.
+OMI cleaned: 2,423 rows and 13 columns.
+
+Mapping highlights
+Mapped neighbourhood labels in the Airbnb snapshot: 87
+Mapped OMI zones implied by the lookup: 44
+The many to one mapping compresses 87 neighbourhood labels into 44 official OMI zones.
+
+Listings highlights
+Entire home share: 88.0%
+Professional host share: 47.0%
+Missing price share: 14.5%
+
+Reviews highlights
+Unique reviewed listings: 21,674
+Review window: 2010-12-20 to 2026-09-21
+Peak review year in the cleaned history: 2025
+
+OMI highlights
+Covered years: 2018 to 2024
+Residential OMI typologies retained: 4
+Unique OMI zones: 44
+Average midpoint rent in the cleaned panel: 13.22
+
+Room types
+Entire home/apt: 22,309
+Private room: 2,948
+Shared room: 57
+Hotel room: 24
+
+Host tiers
+1 listing: 9,066
+21+ listings: 7,395
+2-5 listings: 5,004
+6-20 listings: 3,873
+
+License categories
+Declared code: 20,734
+Missing: 3,851
+Text note: 753
+
+Retained OMI residential typologies
+Abitazioni civili: 1,108 rows
+Abitazioni di tipo economico: 1,034 rows
+Ville e Villini: 148 rows
+Abitazioni signorili: 133 rows
+
+OMI quality states
+OTTIMO: 1,286 rows
+NORMALE: 1,137 rows
+
+Top Airbnb neighbourhoods by listing count
+Buenos Aires - Venezia: 2,050 listings
+Duomo: 1,798 listings
+Centrale: 1,168 listings
+Sarpi: 1,116 listings
+Brera: 1,060 listings
+Navigli: 962 listings
+Loreto: 956 listings
+Ticinese: 951 listings
+Isola: 793 listings
+Xxii Marzo: 718 listings
