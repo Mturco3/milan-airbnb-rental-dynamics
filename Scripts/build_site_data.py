@@ -1,13 +1,15 @@
 """
-Build the data files read by the project website (docs/).
+Build the data files and chart images used by the project website (docs/).
 
-Inputs are the cleaned tables written by notebooks/analysis.ipynb in data/processed.
+Inputs are the cleaned tables and figures written by notebooks/analysis.ipynb (data/processed, Images/).
 Outputs:
-- docs/assets/metrics.json: hero counters, citywide timeline, headline findings, neighbourhood table and receipt figures.
+- docs/assets/metrics.json: headline findings, neighbourhood table and receipt figures.
 - docs/milan_data.json and docs/milan_data.js: per-neighbourhood yearly values for the 3D map.
+- docs/assets/*.png: copies of the notebook charts shown on the website.
 """
 
 import json
+import shutil
 from pathlib import Path
 
 import pandas as pd
@@ -23,6 +25,13 @@ TOP_N_NEIGHBOURHOODS = 5
 RECEIPT_YEARS = [2018, 2020, 2022, 2024]
 RECEIPT_ZONES = {"brera": "Brera", "duomo": "Duomo"}
 PERIPHERY_FASCIA = "D"
+IMAGES_DIR = PROJECT_ROOT / "Images"
+SITE_IMAGES = {
+    "eda_reviews_over_time.png": "eda_reviews_over_time.png",
+    "minimum_nights_distribution.png": "minimum_nights_distribution.png",
+    "white_hat_visualization.png": "white_hat.png",
+    "black_hat_visualization.png": "black_hat.png"
+}
 
 
 def load_tables() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
@@ -52,24 +61,12 @@ def previous_year_change(series: pd.Series, year: int) -> float | None:
 
 
 def build_timeline(reviews: pd.DataFrame, omi: pd.DataFrame) -> pd.DataFrame:
-    """Citywide yearly review count, reviewed listings and mean OMI midpoint rent, with 2018 = 100 indices."""
+    """Citywide yearly review count, reviewed listings and mean OMI midpoint rent."""
     review_stats = reviews.groupby("year").agg(review_count=("listing_id", "size"), active_listings=("listing_id", "nunique"))
     rent_stats = omi.groupby("Year").agg(rent_mid=("rent_mid", "mean"))
     timeline = review_stats.join(rent_stats).reindex(YEARS)
-    timeline["airbnb_index"] = (timeline["review_count"] / timeline["review_count"].iloc[0] * 100).round(1)
-    timeline["rent_index"] = (timeline["rent_mid"] / timeline["rent_mid"].iloc[0] * 100).round(1)
     timeline["rent_mid"] = timeline["rent_mid"].round(2)
     return timeline
-
-
-def timeline_records(timeline: pd.DataFrame) -> list[dict]:
-    """Convert the timeline table into JSON records with the year as a string period."""
-    records = []
-    for year, row in timeline.iterrows():
-        record = {"period": str(year), "review_count": int(row["review_count"]), "active_listings": int(row["active_listings"])}
-        record.update({key: float(row[key]) for key in ["rent_mid", "airbnb_index", "rent_index"]})
-        records.append(record)
-    return records
 
 
 def build_neighbourhood_table(listings: pd.DataFrame, omi: pd.DataFrame) -> pd.DataFrame:
@@ -159,20 +156,25 @@ def build_map_data(listings: pd.DataFrame, reviews: pd.DataFrame, omi: pd.DataFr
 
 def write_json(payload: dict, path: Path) -> None:
     """Write a dictionary as indented UTF-8 JSON."""
-    path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     print(f"Saved: {path.relative_to(PROJECT_ROOT)}")
 
 
+def copy_site_images() -> None:
+    """Copy the notebook charts shown on the website into docs/assets."""
+    for source_name, target_name in SITE_IMAGES.items():
+        shutil.copyfile(IMAGES_DIR / source_name, DOCS_DIR / "assets" / target_name)
+        print(f"Copied: Images/{source_name} -> docs/assets/{target_name}")
+
+
 def main() -> None:
-    """Build metrics.json, milan_data.json and milan_data.js from the cleaned tables."""
+    """Build metrics.json, milan_data.json, milan_data.js and the site chart images."""
     listings, reviews, omi = load_tables()
 
     timeline = build_timeline(reviews, omi)
     neighbourhoods = build_neighbourhood_table(listings, omi)
     findings = build_findings(listings, timeline, neighbourhoods)
     metrics = {
-        "hero": {"listings_snapshot": len(listings), "neighbourhoods": int(listings["neighbourhood"].nunique()), "years_overlap": len(YEARS)},
-        "timeline": timeline_records(timeline),
         "findings": findings,
         "neighbourhood": neighbourhoods.to_dict(orient="records"),
         "receipt": build_receipt(listings, omi, timeline, findings)
@@ -183,8 +185,9 @@ def main() -> None:
     write_json(metrics, DOCS_DIR / "assets" / "metrics.json")
     write_json(map_data, DOCS_DIR / "milan_data.json")
     js_text = "window.MILAN_DATA = " + json.dumps(map_data, indent=2, ensure_ascii=False) + ";\n"
-    (DOCS_DIR / "milan_data.js").write_text(js_text, encoding="utf-8")
+    (DOCS_DIR / "milan_data.js").write_text(js_text, encoding="utf-8", newline="\n")
     print("Saved: docs/milan_data.js")
+    copy_site_images()
 
     print("=" * 80)
     print("Headline findings")
