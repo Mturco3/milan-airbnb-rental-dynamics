@@ -60,7 +60,7 @@ function initNavbar() {
 
 function initStatCounters(heroMetrics) {
   var counters = document.querySelectorAll('.stat-number[data-target]');
-  var fallback = [22948, 87, 7];
+  var fallback = [25338, 87, 7];
   var values = fallback;
 
   if (heroMetrics) {

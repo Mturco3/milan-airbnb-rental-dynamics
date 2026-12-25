@@ -5,123 +5,172 @@
 
 (function () {
 
-  var LINES = [
-    { text: '================================', cls: 'r-border' },
-    { text: '      WELCOME TO MILAN          ', cls: 'r-title' },
-    { text: '      A City for Everyone?      ', cls: 'r-title' },
-    { text: '      Est. forever. For now.    ', cls: 'r-sub' },
-    { text: '================================', cls: 'r-border' },
-    { text: '', cls: 'r-gap' },
-    { text: '           [ 2018 ]             ', cls: 'r-year' },
-    { text: '', cls: 'r-gap' },
-    { text: 'HOUSING MARKET                  ', cls: 'r-section' },
-    { text: '  Avg. rent (city median) 10.57 \u20ac/m\u00b2', cls: 'r-line' },
-    { text: '  Avg. rent (Brera)...... 24.72 \u20ac/m\u00b2', cls: 'r-line' },
-    { text: '  Avg. rent (Duomo)...... 30.27 \u20ac/m\u00b2', cls: 'r-line' },
-    { text: '  Avg. rent (periphery)..  6.50 \u20ac/m\u00b2', cls: 'r-line' },
-    { text: '', cls: 'r-gap' },
-    { text: 'AIRBNB REVIEW SIGNAL           ', cls: 'r-section' },
-    { text: '  Reviewed listings....... 1,780', cls: 'r-line' },
-    { text: '  Reviews (mapped city).. 37,382', cls: 'r-line' },
-    { text: '  Nightly price (Brera)...... 89\u20ac', cls: 'r-line' },
-    { text: '  Entire homes............... 87%', cls: 'r-line' },
-    { text: '', cls: 'r-gap' },
-    { text: '--------------------------------', cls: 'r-divider' },
-    { text: '       * TWO YEARS LATER *      ', cls: 'r-interlude' },
-    { text: '--------------------------------', cls: 'r-divider' },
-    { text: '', cls: 'r-gap' },
-    { text: '           [ 2020 ]             ', cls: 'r-year' },
-    { text: '', cls: 'r-gap' },
-    { text: '   !! COVID-19 SURCHARGE !!     ', cls: 'r-alert' },
-    { text: '', cls: 'r-gap' },
-    { text: 'AIRBNB REVIEW SIGNAL           ', cls: 'r-section' },
-    { text: '  Reviews vs 2019........ -67.4%', cls: 'r-down' },
-    { text: '  Reviews dropped to.... 17,139 ', cls: 'r-down' },
-    { text: '  Reviewed listings...... 2,209 ', cls: 'r-line' },
-    { text: '', cls: 'r-gap' },
-    { text: 'HOUSING MARKET                  ', cls: 'r-section' },
-    { text: '  Rents kept rising......... +1.9%', cls: 'r-up' },
-    { text: '  Residents stayed \u2014 for now.  ', cls: 'r-note' },
-    { text: '', cls: 'r-gap' },
-    { text: '  Note: the city breathed.      ', cls: 'r-note' },
-    { text: '  Locals reclaimed their streets', cls: 'r-note' },
-    { text: '  It did not last.              ', cls: 'r-note' },
-    { text: '', cls: 'r-gap' },
-    { text: '--------------------------------', cls: 'r-divider' },
-    { text: '       * TWO YEARS LATER *      ', cls: 'r-interlude' },
-    { text: '--------------------------------', cls: 'r-divider' },
-    { text: '', cls: 'r-gap' },
-    { text: '           [ 2022 ]             ', cls: 'r-year' },
-    { text: '', cls: 'r-gap' },
-    { text: 'AIRBNB REVIEW SIGNAL           ', cls: 'r-section' },
-    { text: '  Reviewed listings...... 5,122 ', cls: 'r-up' },
-    { text: '  Reviews (mapped city) 103,245 ', cls: 'r-up' },
-    { text: '  Avg. rent (Brera).. 24.57 \u20ac/m\u00b2', cls: 'r-line' },
-    { text: '', cls: 'r-gap' },
-    { text: 'HOUSING MARKET                  ', cls: 'r-section' },
-    { text: '  Avg. rent (city median) 12.04 \u20ac/m\u00b2', cls: 'r-line' },
-    { text: '  Rent growth since 2018.. +13.9%', cls: 'r-up' },
-    { text: '', cls: 'r-gap' },
-    { text: 'PROFESSIONALISATION             ', cls: 'r-section' },
-    { text: '  Entire homes........... 87.9% ', cls: 'r-line' },
-    { text: '  Professional hosts (5+). 45.1%', cls: 'r-line' },
-    { text: '  Licensed listings (CIN)... low', cls: 'r-line' },
-    { text: '', cls: 'r-gap' },
-    { text: '--------------------------------', cls: 'r-divider' },
-    { text: '       * TWO YEARS LATER *      ', cls: 'r-interlude' },
-    { text: '--------------------------------', cls: 'r-divider' },
-    { text: '', cls: 'r-gap' },
-    { text: '           [ 2024 ]             ', cls: 'r-year' },
-    { text: '', cls: 'r-gap' },
-    { text: 'AIRBNB REVIEW SIGNAL           ', cls: 'r-section' },
-    { text: '  Reviewed listings..... 11,508 ', cls: 'r-up' },
-    { text: '  Growth since 2018..... \u2191546%   ', cls: 'r-up' },
-    { text: '  Reviews (mapped city) 228,182 ', cls: 'r-up' },
-    { text: '  Growth since 2018..... \u2191510%   ', cls: 'r-up' },
-    { text: '  Avg. rent (Brera).. 29.59 \u20ac/m\u00b2', cls: 'r-up' },
-    { text: '  Growth since 2018......  \u219120%  ', cls: 'r-up' },
-    { text: '  Avg. rent (Duomo).. 33.73 \u20ac/m\u00b2', cls: 'r-up' },
-    { text: '', cls: 'r-gap' },
-    { text: 'HOUSING MARKET                  ', cls: 'r-section' },
-    { text: '  Avg. rent (city median) 14.37 \u20ac/m\u00b2', cls: 'r-line' },
-    { text: '  Rent growth since 2018.. \u219135.9%', cls: 'r-up' },
-    { text: '  Wage growth since 2018...  ~10%', cls: 'r-line' },
-    { text: '', cls: 'r-gap' },
-    { text: 'SATURATION                      ', cls: 'r-section' },
-    { text: '  Review pressure is concentrated', cls: 'r-line' },
-    { text: '  Neighbourhoods under pressure  ', cls: 'r-line' },
-    { text: '    by 2024.................. 12 ', cls: 'r-line' },
-    { text: '  Residents near centre...... \u2193  ', cls: 'r-up' },
-    { text: '', cls: 'r-gap' },
-    { text: '================================', cls: 'r-border' },
-    { text: '', cls: 'r-gap' },
-    { text: 'SUBTOTAL (tourism revenue).. +++', cls: 'r-line' },
-    { text: 'SUBTOTAL (resident costs)... +++', cls: 'r-line' },
-    { text: 'DISPLACEMENT TAX.........  ?????', cls: 'r-line' },
-    { text: 'AFFORDABILITY......  not found  ', cls: 'r-line' },
-    { text: '', cls: 'r-gap' },
-    { text: '--------------------------------', cls: 'r-divider' },
-    { text: 'TOTAL: GENTRIFICATION           ', cls: 'r-total' },
-    { text: '       ...still computing       ', cls: 'r-cursor' },
-    { text: '--------------------------------', cls: 'r-divider' },
-    { text: '', cls: 'r-gap' },
-    { text: '  Keep this receipt.            ', cls: 'r-note' },
-    { text: '  Your neighbours may not       ', cls: 'r-note' },
-    { text: '  be here next time.            ', cls: 'r-note' },
-    { text: '', cls: 'r-gap' },
-    { text: '================================', cls: 'r-border' },
-  ];
+  var WIDTH = 32;
+  var LINES = [];
+  var TOTAL = 0;
+  var YEAR_MARKERS = [];
+  var YEAR_COLORS = { '2018': '#D4C4A8', '2020': '#2980B9', '2022': '#E8B4A0', '2024': '#C0392B', 'The bill': '#E8B4B8' };
 
-  var TOTAL = LINES.length;
+  // ── Formatting helpers ────────────────────────────────────
+  function fmtInt(value) {
+    return Math.round(value).toLocaleString('en-US');
+  }
+
+  function fmtPct(value) {
+    return (value > 0 ? '+' : '') + value.toFixed(1) + '%';
+  }
+
+  function fmtGrowth(value) {
+    return '↑' + Math.round(value) + '%';
+  }
+
+  function fmtRent(value) {
+    return value.toFixed(2) + ' €/m²';
+  }
+
+  // Label on the left, value on the right, dots in between (receipt style).
+  function row(label, value, cls) {
+    var text = '  ' + label;
+    var dots = Math.max(1, WIDTH - text.length - value.length);
+    return { text: text + new Array(dots + 1).join('.') + value, cls: cls || 'r-line' };
+  }
+
+  function line(text, cls, marker) {
+    return { text: text, cls: cls, marker: marker };
+  }
+
+  function gap() {
+    return line('', 'r-gap');
+  }
+
+  function interlude() {
+    return [
+      line('--------------------------------', 'r-divider'),
+      line('       * TWO YEARS LATER *      ', 'r-interlude'),
+      line('--------------------------------', 'r-divider'),
+      gap()
+    ];
+  }
+
+  function yearHeader(year) {
+    return [line('           [ ' + year + ' ]             ', 'r-year', year), gap()];
+  }
+
+  // ── Receipt content, built from docs/assets/metrics.json ──
+  function buildLines(metrics) {
+    var r = metrics.receipt;
+    var y18 = r.years['2018'];
+    var y20 = r.years['2020'];
+    var y22 = r.years['2022'];
+    var y24 = r.years['2024'];
+
+    return [].concat(
+      [
+        line('================================', 'r-border'),
+        line('      WELCOME TO MILAN          ', 'r-title'),
+        line('      A City for Everyone?      ', 'r-title'),
+        line('      Est. forever. For now.    ', 'r-sub'),
+        line('================================', 'r-border'),
+        gap()
+      ],
+      yearHeader('2018'),
+      [
+        line('HOUSING MARKET                  ', 'r-section'),
+        row('Avg. rent (city)', fmtRent(y18.city_rent)),
+        row('Avg. rent (Brera)', fmtRent(y18.brera_rent)),
+        row('Avg. rent (Duomo)', fmtRent(y18.duomo_rent)),
+        row('Avg. rent (periphery)', fmtRent(y18.periphery_rent)),
+        gap(),
+        line('AIRBNB REVIEW SIGNAL           ', 'r-section'),
+        row('Reviewed listings', fmtInt(y18.reviewed_listings)),
+        row('Reviews', fmtInt(y18.review_count)),
+        gap()
+      ],
+      interlude(),
+      yearHeader('2020'),
+      [
+        line('   !! COVID-19 SURCHARGE !!     ', 'r-alert'),
+        gap(),
+        line('AIRBNB REVIEW SIGNAL           ', 'r-section'),
+        row('Reviews vs 2019', fmtPct(y20.review_change_vs_previous_year_pct), 'r-down'),
+        row('Reviews dropped to', fmtInt(y20.review_count), 'r-down'),
+        row('Reviewed listings', fmtInt(y20.reviewed_listings)),
+        gap(),
+        line('HOUSING MARKET                  ', 'r-section'),
+        row('City rent vs 2019', fmtPct(y20.city_rent_change_vs_previous_year_pct), 'r-up'),
+        gap(),
+        line('  Note: the city breathed.      ', 'r-note'),
+        line('  Locals reclaimed their streets', 'r-note'),
+        line('  It did not last.              ', 'r-note'),
+        gap()
+      ],
+      interlude(),
+      yearHeader('2022'),
+      [
+        line('AIRBNB REVIEW SIGNAL           ', 'r-section'),
+        row('Reviewed listings', fmtInt(y22.reviewed_listings), 'r-up'),
+        row('Reviews', fmtInt(y22.review_count), 'r-up'),
+        row('Avg. rent (Brera)', fmtRent(y22.brera_rent)),
+        gap(),
+        line('HOUSING MARKET                  ', 'r-section'),
+        row('Avg. rent (city)', fmtRent(y22.city_rent)),
+        row('Rent growth since 2018', fmtPct(y22.city_rent_growth_since_2018_pct), 'r-up'),
+        gap(),
+        line('LISTINGS TODAY (SNAPSHOT)       ', 'r-section'),
+        row('Entire homes', r.entire_home_share_pct.toFixed(1) + '%'),
+        row('Professional hosts (5+)', r.professional_host_share_pct.toFixed(1) + '%'),
+        row('Licence code declared', r.license_share_pct.toFixed(1) + '%'),
+        gap()
+      ],
+      interlude(),
+      yearHeader('2024'),
+      [
+        line('AIRBNB REVIEW SIGNAL           ', 'r-section'),
+        row('Reviewed listings', fmtInt(y24.reviewed_listings), 'r-up'),
+        row('Growth since 2018', fmtGrowth(y24.reviewed_listings_growth_since_2018_pct), 'r-up'),
+        row('Reviews', fmtInt(y24.review_count), 'r-up'),
+        row('Growth since 2018', fmtGrowth(y24.review_growth_since_2018_pct), 'r-up'),
+        row('Avg. rent (Brera)', fmtRent(y24.brera_rent), 'r-up'),
+        row('Growth since 2018', fmtGrowth(y24.brera_rent_growth_since_2018_pct), 'r-up'),
+        row('Avg. rent (Duomo)', fmtRent(y24.duomo_rent), 'r-up'),
+        gap(),
+        line('HOUSING MARKET                  ', 'r-section'),
+        row('Avg. rent (city)', fmtRent(y24.city_rent)),
+        row('Rent growth since 2018', fmtPct(y24.city_rent_growth_since_2018_pct), 'r-up'),
+        gap(),
+        line('CONCENTRATION                   ', 'r-section'),
+        line('  Listings are concentrated     ', 'r-line'),
+        row('Top 5 neighbourhoods', metrics.findings.top5_share_pct.toFixed(1) + '%'),
+        gap(),
+        line('================================', 'r-border', 'The bill'),
+        gap(),
+        line('SUBTOTAL (tourism revenue).. +++', 'r-line'),
+        line('SUBTOTAL (resident costs)... +++', 'r-line'),
+        line('DISPLACEMENT TAX.........  ?????', 'r-line'),
+        line('AFFORDABILITY......  not found  ', 'r-line'),
+        gap(),
+        line('--------------------------------', 'r-divider'),
+        line('TOTAL: GENTRIFICATION           ', 'r-total'),
+        line('       ...still computing       ', 'r-cursor'),
+        line('--------------------------------', 'r-divider'),
+        gap(),
+        line('  Keep this receipt.            ', 'r-note'),
+        line('  Your neighbours may not       ', 'r-note'),
+        line('  be here next time.            ', 'r-note'),
+        gap(),
+        line('================================', 'r-border')
+      ]
+    );
+  }
 
   // Which line index marks each year block (for the year indicator)
-  var YEAR_MARKERS = [
-    { idx: 6,  label: '2018', color: '#D4C4A8' },
-    { idx: 24, label: '2020', color: '#2980B9' },
-    { idx: 44, label: '2022', color: '#E8B4A0' },
-    { idx: 63, label: '2024', color: '#C0392B' },
-    { idx: 84, label: 'The bill', color: '#E8B4B8' },
-  ];
+  function buildYearMarkers(lines) {
+    var markers = [];
+    lines.forEach(function (l, i) {
+      if (l.marker) markers.push({ idx: i, label: l.marker, color: YEAR_COLORS[l.marker] });
+    });
+    return markers;
+  }
 
   // ── CSS ────────────────────────────────────────────────────
   function injectStyles() {
@@ -343,7 +392,7 @@
   var lineWraps = [];
   var shookTotal = false;
 
-  function buildDOM() {
+  function buildDOM(metrics) {
     var hats = document.getElementById('hats');
     if (!hats) return;
 
@@ -367,7 +416,7 @@
 
       '  <p>Between 2018 and 2024, Milan\'s',
       '  review activity grew by',
-      '  <strong style="color:#E8B4B8">510%</strong>.</p>',
+      '  <strong style="color:#E8B4B8">' + Math.round(metrics.findings.review_growth_2018_2024_pct) + '%</strong>.</p>',
 
       '  <p>This receipt itemises what that',
       '  growth cost - in rents, in reviews,',
@@ -472,9 +521,12 @@
   }
 
   // ── Init ──────────────────────────────────────────────────
-  function init() {
+  function init(metrics) {
+    LINES = buildLines(metrics);
+    TOTAL = LINES.length;
+    YEAR_MARKERS = buildYearMarkers(LINES);
     injectStyles();
-    buildDOM();
+    buildDOM(metrics);
 
     var slider = document.getElementById('receipt-slider');
     if (!slider) return;
@@ -487,10 +539,19 @@
     renderTo(0, false);
   }
 
+  function start() {
+    fetch('assets/metrics.json')
+      .then(function (response) { return response.json(); })
+      .then(init)
+      .catch(function (error) {
+        console.error('Could not load receipt data.', error);
+      });
+  }
+
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
+    document.addEventListener('DOMContentLoaded', start);
   } else {
-    init();
+    start();
   }
 
 })();
